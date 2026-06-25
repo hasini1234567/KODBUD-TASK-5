@@ -1,0 +1,30 @@
+experience = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+salary = [25000, 30000, 35000, 45000, 50000,
+          60000, 65000, 70000, 80000, 90000]
+n = len(experience)
+mean_x = sum(experience) / n
+mean_y = sum(salary) / n
+num = 0
+den = 0
+for i in range(n):
+    num += (experience[i] - mean_x) * (salary[i] - mean_y)
+    den += (experience[i] - mean_x) ** 2
+m = num / den
+b = mean_y - m * mean_x
+print("Linear Regression Equation:")
+print(f"Salary = {m:.2f} * Experience + {b:.2f}")
+predicted_salary = []
+for x in experience:
+    predicted_salary.append(m * x + b)
+mse = 0
+for i in range(n):
+    mse += (salary[i] - predicted_salary[i]) ** 2
+mse /= n
+print("\nMean Squared Error (MSE):", round(mse, 2))
+years = float(input("\nEnter Years of Experience: "))
+predicted = m * years + b
+print(f"\nPredicted Salary: ₹{predicted:.2f}")
+print("\nActual vs Predicted Salary")
+print("-" * 45)
+for i in range(n):
+    print(f"{experience[i]} Years -> Actual: ₹{salary[i]} | Predicted: ₹{predicted_salary[i]:.2f}")
